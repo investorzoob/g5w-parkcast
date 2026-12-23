@@ -70,6 +70,8 @@ through a NEMESIS `type=execute` descriptor.
   the stock service it calls before calling it.
   The one exception is `unit-id-probe`, which calls no stock service or binder transaction, only reads
   properties and listings, and so has no build guard: it identifies a unit whose build isn't known yet (OD-208).
+- `tools/unit-tools/` holds the owner's stick tools that change one setting, such as `park-check-off` and
+  `park-check-on` (OD-209). Each writes only what its README names, logs to the stick, and has an undo.
 - It removes its own root `NEMESIS.data` when it starts (or after its last run), and writes to
   `NEMESIS-diag/<probe>/` on the stick.
 - Scripts are LF, toolbox-only shell (`#!/system/bin/sh`; no busybox, awk or sed on the unit).
