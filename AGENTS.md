@@ -83,6 +83,9 @@ process or layout updates the doc that describes it in the same commit.
 
 ## Target facts (from the owner's unit, 260206 CA, NEMESIS 1.16.7)
 
+These are the EV6 the S1 to S3 work was built on. This fork's owner tests on a Kia Stinger, whose facts
+come from `tools/unit-probes/unit-id-probe` (OD-208) and are added here once known.
+
 - Package metadata limits: `short-desc` at most 64 characters, `detailed-desc` at most 256.
   Declare `os` and `models`. Build with the NEMESIS 1.16 package builder, which enforces the limits.
 - Toolbox `mv` takes no options, so use plain `mv`. Test hooks with a fake `mv` that rejects

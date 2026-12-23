@@ -20,6 +20,10 @@ receiver [UxPlay](https://github.com/FDH2/UxPlay) and ships as a
 | S5 | Coexisting with wireless CarPlay (ports, mDNS, who owns the screen) | Decisions OD-76, OD-77 and OD-97 taken; not specified yet |
 
 The receiver is an **S3 test build**: it installs and connects on the owner's unit but doesn't show video yet.
+
+This fork is tested on a Kia Stinger, which the S3 build doesn't support yet: every check is tied to the 260206 EV6.
+The first step there is the read-only `tools/unit-probes/unit-id-probe`, which records the Stinger's build and model
+values (`docs/procedures/UNIT_ID_PROBE_RUN.md`, OD-208).
 The repository holds the S1 PC test tool (`tools/airplay_s1/`), read-only head-unit probes
 (`tools/unit-probes/`), the specifications, S2's parking gate (plain Java in `receiver/gate/`), and the S3
 receiver (`receiver/core/`, `receiver/app/` and `receiver/native/`).
@@ -49,7 +53,7 @@ then tests, then code. See [CONTRIBUTING.md](CONTRIBUTING.md).
 | `docs/spec/reviews/` | Requirement drafts and coverage reviews, saved verbatim |
 | `docs/spec/TRACEABILITY.md` | Generated: which scenarios cover which requirements |
 | `docs/design/` | How the code is built: `S2_GATE.md` covers the gate's ports, components and test harness; `S3_RECEIVER.md` covers the on-unit receiver's modules, staged native start, build and harness |
-| `docs/procedures/` | Steps the owner follows on the unit: `S3_FIRST_UNIT_RUN.md` is the first on-unit S3 run, ending with the CarPlay-after-exit check; `S3_RAWDIAG_RUN.md` is the diagnostic run with the `-rawdiag` build and `parkcast-diag` |
+| `docs/procedures/` | Steps the owner follows on the unit: `S3_FIRST_UNIT_RUN.md` is the first on-unit S3 run, ending with the CarPlay-after-exit check; `S3_RAWDIAG_RUN.md` is the diagnostic run with the `-rawdiag` build and `parkcast-diag`; `UNIT_ID_PROBE_RUN.md` records a new unit's build and model |
 | `docs/evidence/` | Facts from the head unit and PC tests that the specs rely on, redacted |
 | `specs/features/` | Gherkin scenarios; tag rules in `specs/README.md` |
 | `tests/` | pytest-bdd bindings and step definitions for S1, plus the tag and traceability checks |
