@@ -55,7 +55,7 @@ then tests, then code. See [CONTRIBUTING.md](CONTRIBUTING.md).
 | `docs/spec/reviews/` | Requirement drafts and coverage reviews, saved verbatim |
 | `docs/spec/TRACEABILITY.md` | Generated: which scenarios cover which requirements |
 | `docs/design/` | How the code is built: `S2_GATE.md` covers the gate's ports, components and test harness; `S3_RECEIVER.md` covers the on-unit receiver's modules, staged native start, build and harness |
-| `docs/procedures/` | Steps the owner follows on the unit: `S3_FIRST_UNIT_RUN.md` is the first on-unit S3 run, ending with the CarPlay-after-exit check; `S3_RAWDIAG_RUN.md` is the diagnostic run with the `-rawdiag` build and `parkcast-diag`; `UNIT_ID_PROBE_RUN.md` records a new unit's build and model; `PARK_CHECK_TESTING.md` turns the parking check off and on for testing |
+| `docs/procedures/` | Steps the owner follows on the unit: `S3_FIRST_UNIT_RUN.md` is the first on-unit S3 run, ending with the CarPlay-after-exit check; `S3_RAWDIAG_RUN.md` is the diagnostic run with the `-rawdiag` build and `parkcast-diag`; `UNIT_ID_PROBE_RUN.md` records a new unit's build and model; `PARK_CHECK_TESTING.md` turns the parking check off and on for testing; `PC_BUILD.md` builds the stick files on a Windows PC |
 | `docs/evidence/` | Facts from the head unit and PC tests that the specs rely on, redacted |
 | `specs/features/` | Gherkin scenarios; tag rules in `specs/README.md` |
 | `tests/` | pytest-bdd bindings and step definitions for S1, plus the tag and traceability checks |
@@ -63,6 +63,7 @@ then tests, then code. See [CONTRIBUTING.md](CONTRIBUTING.md).
 | `settings.gradle`, `gradlew` | The Gradle wrapper build for the Java code |
 | `tools/airplay_s1/`, `tools/s1.py` | The S1 PC test: build UxPlay, run it, analyse and judge the log |
 | `tools/unit-probes/` | Read-only probes run on the head unit from a USB stick |
+| `tools/build-pc.ps1` | One-run Windows setup and build of the APK, install zip and stick folder (OD-210) |
 | `tools/unit-tools/` | Owner stick tools that change one setting: `park-check-off` and `park-check-on` for testing (OD-209) |
 | `tools/astra/` | Runner and role prompts for the external requirements author and reviewer |
 | `tools/trace_specs.py` | Tag-rule check and traceability generator |
@@ -82,6 +83,9 @@ cd tools && ../.venv/Scripts/python -m airplay_s3.native_prep --lock ../receiver
 .venv/Scripts/python -m pytest --run-host -m "S3 and host"   # S3 checks on this PC's real build output
 ./gradlew :receiver:app:assembleRelease   # the signed S3 APK with libparkcast.so (runs native prep first)
 ```
+
+On Windows, `tools/build-pc.ps1` does all of this in one run, from installing the tools to a ready stick folder
+(`docs/procedures/PC_BUILD.md`, OD-210).
 
 The S1 PC test (`--run-pc`) needs MSYS2 with UxPlay's build dependencies and an iPhone on the same
 network. `./gradlew test` needs a JDK 17 (set `JAVA_HOME`); the wrapper downloads Gradle and the pinned

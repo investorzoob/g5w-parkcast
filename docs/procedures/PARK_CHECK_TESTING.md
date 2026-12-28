@@ -17,6 +17,10 @@ The gate's code is unchanged.
    effect, and `park-check-off.log` on the stick says what it did.
 4. ParkCast's start record now reads `require_park=false`.
 
+The tool also makes ParkCast's log folder, `/data/nemesis/logs/airplay-receiver/`, owned by the app and mode 0700,
+when it's missing, as it is after an install from a NEMESIS package list (OD-211). ParkCast has no app icon, so
+this tool is also how to open it after such an install.
+
 Reinstalling ParkCast may remove the file, so run this again after an install.
 
 ## Turn it back on

@@ -3,7 +3,8 @@
 # video.require_park=false to /data/nemesis/apps/airplay.receiver/config/receiver.conf, the switch the
 # receiver already reads at every start (AIR-021, AIR-023, AIR-063). With it off, the gate never blocks video:
 # not for gear, and not for an unsupported firmware build such as a Stinger's (AIR-021(a)). Then it restarts
-# ParkCast so the change takes effect. Undo with park-check-on. Writes only that one file (OD-209).
+# ParkCast so the change takes effect, which also opens it. It also makes ParkCast's log folder if an install
+# from a NEMESIS package list left it out. Undo with park-check-on. Writes only those two (OD-209, OD-211).
 #
 # RUN: ParkCast installed (airplay.receiver). Copy this folder's NEMESIS.data to the drive root, insert, tap Yes,
 # wait for "Park check OFF". Log: park-check-off.log on the stick. Removes the root NEMESIS.data when it starts.
@@ -20,6 +21,8 @@ COMPONENT=$PKG/.ReceiverActivity
 APPDIR=$ROOT/data/nemesis/apps/airplay.receiver
 CONFDIR=$APPDIR/config
 CONF=$CONFDIR/receiver.conf
+LOGDIR=$ROOT/data/nemesis/logs/airplay-receiver
+PLIST=$ROOT/data/system/packages.list
 USB=$(pwd)
 LOG=$USB/park-check-off.log
 
@@ -63,6 +66,37 @@ if ! cmp "$CONF" "$USB/.park-check-expected.tmp" >/dev/null 2>&1; then
 fi
 rm "$USB/.park-check-expected.tmp" 2>/dev/null
 say "wrote $CONF: video.require_park=false"
+
+# The receiver's log folder (AIR-062, AIR-078(e)). The install script makes it, but an install from a
+# NEMESIS package list doesn't, so make it here too: owned by the app's uid, mode 0700. A failure here is
+# reported and the check stays off; ParkCast then just keeps no receiver.log.
+uid=
+count=0
+if [ -f "$PLIST" ]; then
+  while read -r name puid rest || [ -n "$name" ]; do
+    if [ "$name" = "$PKG" ]; then
+      uid=$puid
+      count=$((count + 1))
+    fi
+  done < "$PLIST"
+fi
+case "$uid" in
+  ""|*[!0-9]*) uid= ;;
+esac
+if [ "$count" != 1 ] || [ -z "$uid" ]; then
+  say "log folder not set up: the uid of $PKG is not in /data/system/packages.list"
+else
+  if [ ! -d "$LOGDIR" ]; then
+    mkdir "$LOGDIR" || say "log folder not set up: cannot make $LOGDIR"
+  fi
+  if [ -d "$LOGDIR" ]; then
+    if { chown "$uid.$uid" "$LOGDIR" || chown "$uid:$uid" "$LOGDIR"; } && chmod 0700 "$LOGDIR"; then
+      say "log folder ready: $LOGDIR (uid $uid, mode 0700)"
+    else
+      say "log folder not set up: cannot give $LOGDIR to uid $uid"
+    fi
+  fi
+fi
 am force-stop "$PKG" >> "$LOG" 2>&1
 am start -n "$COMPONENT" >> "$LOG" 2>&1 || say "restart failed: the check is off from ParkCast's next start"
 say "park check off end: parking check is OFF until park-check-on runs"
