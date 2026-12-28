@@ -12,6 +12,8 @@ to copy to the USB stick.
    `powershell -ExecutionPolicy Bypass -File tools\build-pc.ps1`
 3. Answer its questions:
    - For anything missing (Python 3, a JDK 17, MSYS2 and its Perl), it asks before installing it with winget.
+     A new MSYS2 needs its package keys set up before pacman can install Perl, so that step runs with admin
+     rights and Windows shows a UAC prompt for it.
    - Google's `sdkmanager` shows the Android SDK licenses. Read and accept them yourself; the script never
      accepts them for you. It then installs platform 34, build-tools 34.0.0, NDK r25c (25.2.9519653) and
      CMake 3.22.1 into `C:\Android`.

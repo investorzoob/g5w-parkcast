@@ -207,8 +207,14 @@ if (-not (Test-Path $MsysPerl)) {
     if (-not (Ask "MSYS2 has no Perl yet. Install MSYS2's perl and make packages with pacman?")) {
         Fail "OpenSSL's build needs MSYS2's Perl at $MsysPerl."
     }
-    & 'C:\msys64\usr\bin\bash.exe' -lc 'pacman -S --needed --noconfirm perl make'
-    if ($LASTEXITCODE -ne 0 -or -not (Test-Path $MsysPerl)) { Fail 'pacman could not install perl.' }
+    # A fresh MSYS2 has no pacman keyring yet, and winget installs it with admin rights, so the keyring
+    # set-up and the install run in one elevated bash (Windows shows its own UAC prompt).
+    $pacman = 'pacman-key --init && pacman-key --populate msys2 && pacman -Sy --needed --noconfirm perl make'
+    Write-Host 'Windows will ask for admin rights to set up MSYS2''s package keys and install Perl.'
+    $p = Start-Process -FilePath 'C:\msys64\usr\bin\bash.exe' -ArgumentList @('-lc', "`"$pacman`"") -Verb RunAs -Wait -PassThru
+    if ($p.ExitCode -ne 0 -or -not (Test-Path $MsysPerl)) {
+        Fail "pacman could not install perl (exit $($p.ExitCode)). In an admin PowerShell run: C:\msys64\usr\bin\bash.exe -lc `"$pacman`""
+    }
 }
 Say "perl: $MsysPerl"
 
