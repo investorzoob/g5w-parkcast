@@ -349,8 +349,8 @@ packages folder and add this block to your list NEMESIS.data, with N as the next
 
 $block
 
-Installing from the list skips the install script's log-folder step, so ParkCast keeps no receiver.log.
-For a test whose logs matter, use tools\parkcast-install instead (docs/procedures/PC_BUILD.md).
+ParkCast has no app icon. After installing it from the list, run tools\park-check-off: it turns the
+parking check off for testing, makes ParkCast's log folder and opens ParkCast (docs/procedures/PC_BUILD.md).
 "@
 
 Say "stick folder: $Stick"

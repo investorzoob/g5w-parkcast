@@ -46,7 +46,7 @@ package list; a `type=execute` file runs one tool after you tap Yes. To run a to
 rename the list file (for example to `NEMESIS-list.data`), copy the tool's `NEMESIS.data` to the root, insert and
 tap Yes, then rename the list back. The probe and park check tools delete their own root copy when they start.
 
-Installing ParkCast from the list works too, but skips the install script's log-folder step (AIR-078(e)), so
-ParkCast keeps no `receiver.log`. For a test whose logs matter, install with `tools/parkcast-install`
-(`S3_FIRST_UNIT_RUN.md`). Either way, NEMESIS warns that the package is made for another unit on anything but
+Installing ParkCast from the list works too, but skips the install script's log-folder step (AIR-078(e)) and
+doesn't open it, since ParkCast has no app icon. Run `tools/park-check-off` afterwards: it makes the log folder and
+opens ParkCast (OD-211). `tools/parkcast-install` does both itself (`S3_FIRST_UNIT_RUN.md`). Either way, NEMESIS warns that the package is made for another unit on anything but
 the 260206 EV6 (OD-165).
